@@ -1,0 +1,11 @@
+# Bundle patch：一次安装同时插入服务端与客户端两行。
+# id 可自定义；客户端包的 package.json 里 dsh.client 负责声明浏览器半侧；
+# 这里客户端行只是让宿主 loader 把它挂进运行树。
+- insert:
+    - id: plugin-demo
+      name: '@example/dsh-plugin-demo'
+      config:
+        enabled: true
+        greeting: Hello from DSH plugin demo
+    - id: plugin-demo-client
+      name: '@example/dsh-plugin-demo-client'

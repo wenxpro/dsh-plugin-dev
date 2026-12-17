@@ -1,0 +1,42 @@
+name: verify
+
+# 每次 push main / PR 都跑的只读校验：
+#   包元数据与发布卫生 -> 服务端单测 -> 客户端 bundle 测试 -> 发布包烟测。
+# 与 scripts/precommit.sh 的步骤一一对应。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: 校验模板与发布包
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 安装模板服务端依赖
+        working-directory: template/packages/dsh-plugin-demo
+        run: npm ci --no-audit --no-fund
+
+      - name: 包元数据与发布卫生
+        run: node scripts/validate-plugin-packages.mjs template
+
+      - name: 服务端模板单测
+        working-directory: template/packages/dsh-plugin-demo
+        run: node --test
+
+      - name: 客户端 bundle 契约与渲染测试
+        run: node template/packages/dsh-plugin-demo-client/test/client.test.mjs
+
+      - name: 发布包烟测（npm pack + 解包运行）
+        run: node scripts/smoke-clean-install.mjs template

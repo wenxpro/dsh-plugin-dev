@@ -1,0 +1,10 @@
+# deepseek harness 插件专用
+node_modules/
+dist/
+*.tgz
+*.log
+.DS_Store
+.env
+.env.*
+.spike/
+coverage/

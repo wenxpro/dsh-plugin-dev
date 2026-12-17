@@ -1,0 +1,16 @@
+{
+  "name": "dsh-plugin-dev",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable DeepSeek Harness plugin development template: server/client skeleton, validation, smoke test, debugging tools, and docs.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "sh scripts/precommit.sh",
+    "validate": "node scripts/validate-plugin-packages.mjs template",
+    "smoke": "node scripts/smoke-clean-install.mjs template"
+  }
+}
